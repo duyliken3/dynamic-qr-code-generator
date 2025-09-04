@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dynamic-qr-code
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  security:
+    user:
+      name: admin
+      password: admin
+
+logging:
+  level:
+    com.example: DEBUG
+    org.springframework.security: DEBUG
+
+qr:
+  code:
+    refresh-interval: 30 # seconds
+    width: 300
+    height: 300
+  otp:
+    account-name: user@example.com
+    issuer: DynamicQRApp
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    tryItOutEnabled: true
+  show-actuator: true
